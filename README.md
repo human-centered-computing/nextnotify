@@ -1,2 +1,38 @@
-# nextnotify
-Independent NextLife product workspace: nextnotify.
+# NextNotify
+
+[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+
+> This private repository is initialized from the Framework specification. Implementation, release and operational readiness require separate review. The original Framework material and history are preserved.
+>
+> [Source specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextNotify/README.md) · [Planning and analysis](https://github.com/human-centered-computing/nextroadmap/tree/main/NextNotify)
+
+> **Localization standard:** English is the canonical, default and fallback language; German, Turkish and Arabic are required selectable translations. Existing additional languages may be retained. See [HCC policy](https://github.com/human-centered-computing/.github/blob/main/POLICIES.md#10-multilingual-and-universal-design).
+
+## Repository and module dependencies
+
+- **Independent product repository:** [NextNotify](https://github.com/human-centered-computing/nextnotify)
+- [Framework repository catalog](https://github.com/human-centered-computing/nextlife-framework/blob/main/README.md)
+
+**Related modules and repositories (design references; not proof of runtime integration):**
+
+- [NextIntegration](https://github.com/human-centered-computing/nextintegration) · [Framework specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextIntegration/README.md)
+- [NextMessage](https://github.com/human-centered-computing/nextmessage) · [Framework specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextMessage/README.md)
+- [NextID](https://github.com/human-centered-computing/nextid) · [Framework specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextID/README.md)
+
+## Purpose
+
+NextNotify is the NextLife application workspace for event-triggered alerts, notices, and delivery preferences.
+
+## Design and acceptance criteria (proposed)
+
+Specify event sources, communication channels, consent, delivery preferences, retries and accessibility. Avoid unnecessary or misleading alerts.
+
+## Architecture
+
+Application-specific configuration, interfaces, and integrations belong here. Shared open-source Core components should remain independently versioned and be referenced through the central [Core catalog](https://github.com/human-centered-computing/nextlife-framework/blob/main/Core/README.md), rather than copied into this module.
+
+## Existing work
+
+The personal NextLife repository contains an [existing NextNotify app workspace](https://github.com/muratdelen/NextLife/tree/main/apps/NextNotify). It is a reference for later assessment and migration; **its source code and configuration have not been copied here**. Review dependencies, licenses, privacy, and secrets before any migration.
+
+**Status:** Documentation scaffold only; this repository does not yet contain the migrated application implementation.
