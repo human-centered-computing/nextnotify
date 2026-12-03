@@ -36,3 +36,8 @@ Uygulamaya özgü ayarlar, arayüzler ve entegrasyonlar burada bulunur. Ortak a�
 Kişisel NextLife deposunda [mevcut NextNotify uygulama klasörü](https://github.com/muratdelen/NextLife/tree/main/apps/NextNotify) bulunuyor. Bu bağlantı ileride inceleme ve uyarlama için referanstır; **kaynak kodlar ve yapılandırmalar bu depoya henüz aktarılmadı**. Taşımadan önce bağımlılıklar, lisanslar, gizlilik ve sır niteliğindeki veriler gözden geçirilmelidir.
 
 **Durum:** Yalnızca başlangıç dokümantasyonu; uygulama kodunun aktarımı yapılmadı.
+
+
+## Uygulanan ilk sürüm
+
+Bildirim API’si, kaynak doğrulamalı okunma ve entegrasyon sözleşmesi oluşturuldu. [Uygulama ve kurulum](docs/IMPLEMENTATION.md). Yayına geçiş için NextLife ve NextSupport değişiklikleri de gereklidir.

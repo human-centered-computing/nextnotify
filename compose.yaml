@@ -1,0 +1,26 @@
+services:
+  nextnotify:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8098:8098"
+    environment:
+      NEXTNOTIFY_ISSUER: ${NEXTNOTIFY_ISSUER:?Set NextID realm issuer}
+      NEXTNOTIFY_AUDIENCE: nextnotify
+      NEXTNOTIFY_JWKS_URL: ${NEXTNOTIFY_JWKS_URL:?Set NextID JWKS URL}
+      NEXTNOTIFY_SUPPORT_RECEIPT_KEY: ${NEXTNOTIFY_SUPPORT_RECEIPT_KEY:?Set shared random source receipt key of at least 32 characters}
+    volumes:
+      - nextnotify-data:/data
+      - ./sources.example.json:/config/sources.json:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:8098/api/nextnotify/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  nextnotify-data:

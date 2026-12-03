@@ -36,3 +36,8 @@ Application-specific configuration, interfaces, and integrations belong here. Sh
 The personal NextLife repository contains an [existing NextNotify app workspace](https://github.com/muratdelen/NextLife/tree/main/apps/NextNotify). It is a reference for later assessment and migration; **its source code and configuration have not been copied here**. Review dependencies, licenses, privacy, and secrets before any migration.
 
 **Status:** Documentation scaffold only; this repository does not yet contain the migrated application implementation.
+
+
+## Implemented MVP
+
+The independent notification API, source-confirmed read lifecycle and integration contract are now implemented. See [implementation and deployment](docs/IMPLEMENTATION.md). Companion NextLife and NextSupport changes are required before deployment. Earlier migration notes below describe the historical scaffold.
