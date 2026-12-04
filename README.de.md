@@ -36,3 +36,8 @@ Anwendungsspezifische Konfiguration, Schnittstellen und Integrationen gehören h
 Das persönliche NextLife-Repository enthält einen [bestehenden NextNotify-Anwendungsarbeitsbereich](https://github.com/muratdelen/NextLife/tree/main/apps/NextNotify). Er dient als Referenz für spätere Bewertung und Migration; **sein Quellcode und seine Konfiguration wurden noch nicht hierher kopiert**. Prüfen Sie Abhängigkeiten, Lizenzen, Datenschutz und Geheimnisse vor jeder Migration.
 
 **Status:** Nur Dokumentationsgerüst; dieses Repository enthält noch keine migrierte Anwendungsimplementierung.
+
+
+## Implementiertes MVP
+
+Benachrichtigungs-API und quellbestätigter Lesestatus sind implementiert. [Implementierung und Betrieb](docs/IMPLEMENTATION.md). Die zugehörigen NextLife- und NextSupport-Änderungen sind vor der Bereitstellung erforderlich.
