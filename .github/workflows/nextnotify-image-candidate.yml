@@ -1,0 +1,63 @@
+name: Verify exact NextNotify image candidate (no deployment)
+
+on:
+  push:
+    branches: [ci/harran-nextnotify-image-candidate]
+    paths: [.github/workflows/nextnotify-image-candidate.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bdfc2c495ef11d62a833d79d09013308949bd9bb
+          path: product
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: fixture
+          persist-credentials: false
+          sparse-checkout: .github/fixtures
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+      - name: Verify exact public lock, legal notice and unit tests
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'bdfc2c495ef11d62a833d79d09013308949bd9bb'
+          test "$(node -p 'require("./package.json").license')" = AGPL-3.0-only
+          grep -q "GNU AFFERO GENERAL PUBLIC LICENSE" LICENSE
+          npm test
+      - name: Build public product code only
+        working-directory: product
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          git archive 'bdfc2c495ef11d62a833d79d09013308949bd9bb' Dockerfile package.json service | tar -x -C "$stage"
+          docker build --platform linux/amd64 --label org.opencontainers.image.source=https://github.com/human-centered-computing/nextnotify --label org.opencontainers.image.revision=bdfc2c495ef11d62a833d79d09013308949bd9bb --label org.opencontainers.image.licenses=AGPL-3.0-only --tag nextnotify-review:bdfc2c495ef11d62a833d79d09013308949bd9bb "$stage"
+      - name: Smoke-test real endpoint and signed scoped inbox and acknowledgement without external network
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            --mount "type=bind,source=$PWD/fixture/.github/fixtures/nextnotify-candidate-smoke.mjs,target=/acceptance/smoke.mjs,readonly" \
+            nextnotify-review:bdfc2c495ef11d62a833d79d09013308949bd9bb node /acceptance/smoke.mjs
+      - name: Checksum the tested candidate for independent readback
+        run: |
+          set -euo pipefail
+          docker save nextnotify-review:bdfc2c495ef11d62a833d79d09013308949bd9bb | gzip -1 > nextnotify-candidate.tar.gz
+          sha256sum nextnotify-candidate.tar.gz > nextnotify-candidate.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextnotify-review-bdfc2c495ef1
+          path: |
+            nextnotify-candidate.tar.gz
+            nextnotify-candidate.sha256
+          retention-days: 3
+          if-no-files-found: error
