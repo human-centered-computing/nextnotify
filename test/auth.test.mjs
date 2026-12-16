@@ -15,7 +15,9 @@ test('real RS256 verification enforces issuer, audience, tenant, expiry and sign
   const request=t=>({headers:{authorization:'Bearer '+t}});
   try{
     assert.equal((await authenticate(request(token()))).tenant,'institution-a');
-    for(const changes of [{aud:'other'},{iss:'other'},{tenant_id:null},{exp:0},{nbf:Date.now()/1000+500}])await assert.rejects(authenticate(request(token(changes))));
+    assert.equal((await authenticate(request(token({tenant_id:undefined,institution_id:'institution-a'})))).tenant,'institution-a');
+    assert.equal((await authenticate(request(token({institution_id:'institution-a'})))).tenant,'institution-a');
+    for(const changes of [{aud:'other'},{iss:'other'},{tenant_id:null},{tenant_id:undefined},{tenant_id:undefined,institution_id:' '},{institution_id:'institution-b'},{institution_id:null},{exp:0},{nbf:Date.now()/1000+500}])await assert.rejects(authenticate(request(token(changes))));
     await assert.rejects(authenticate(request(token({},'none'))));
     const t=token();await assert.rejects(authenticate(request(t.slice(0,-10)+'invalid')));
   }finally{globalThis.fetch=original;}
