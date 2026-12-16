@@ -19,10 +19,14 @@ export function authenticator({issuer,audience,jwksUrl}) {
       const jwk=keys.find(k=>k.kid===header.kid && k.kty==='RSA' && (!k.use || k.use==='sig'));
       if(!jwk || !verify('RSA-SHA256',Buffer.from(parts[0]+'.'+parts[1]),createPublicKey({key:jwk,format:'jwk'}),Buffer.from(parts[2],'base64url'))) throw Error();
       const now=Date.now()/1000;
+      // Both names carry the signed institution scope; reject disagreement.
+      const institutionScopes = ['institution_id', 'tenant_id'].filter(name => Object.hasOwn(claims, name)).map(name => claims[name]);
+      if (!institutionScopes.length || institutionScopes.some(value =>
+        typeof value !== 'string' || !value.trim() || value !== institutionScopes[0])) throw Error();
       if(claims.iss!==issuer || !(Array.isArray(claims.aud)?claims.aud:[claims.aud]).includes(audience)
         || !Number.isFinite(claims.exp) || claims.exp<=now || (claims.nbf && claims.nbf>now)
-        || !Array.isArray(claims.realm_access?.roles) || typeof claims.sub!=='string' || !claims.sub || typeof claims.tenant_id!=='string' || !claims.tenant_id) throw Error();
-      return {sub:claims.sub,tenant:claims.tenant_id,clientId:claims.azp,roles:claims.realm_access?.roles ?? []};
+        || !Array.isArray(claims.realm_access?.roles) || typeof claims.sub!=='string' || !claims.sub) throw Error();
+      return {sub:claims.sub,tenant:institutionScopes[0],clientId:claims.azp,roles:claims.realm_access?.roles ?? []};
     } catch { throw new Fault(401,'Invalid or expired session'); }
   };
 }

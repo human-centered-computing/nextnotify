@@ -12,7 +12,7 @@ The canonical frontend was subsequently centralized in NextDesign (`d4a25dec`). 
 
 ## Implemented
 
-- Version 1 events with issuer-authenticated producer client, tenant from signed `tenant_id`, source allowlist and source-owned recipients; transactional per-recipient delivery and replay deduplication.
+- Version 1 events with issuer-authenticated producer client, tenant from the signed institution scope, source allowlist and source-owned recipients; transactional per-recipient delivery and replay deduplication.
 - Durable own inbox/history/count, module/status/date/priority/search filters; idempotent source-confirmed read and separate explicit dismissal. Source business state is never modified.
 - Existing header bell/right panel connected to the same service; full `/nextnotify` route, preview, errors and empty states, keyboard controls, shared colors and EN/TR/DE/AR including RTL. Poll/focus refresh converges views within 15 seconds. Failed refresh shows unavailable count rather than false zero.
 - Person-owned in-app/module/category immediate/off preferences and stored language preference. External email/push/SMS, quiet hours, day/timezone rules, digest scheduling and essential policy overrides are deferred; UI does not pretend these exist. Existing delivered history stays available after opting out. Language preference is stored for future event template rendering; this MVP displays safe source-supplied text with localized interface labels.
@@ -21,7 +21,7 @@ The canonical frontend was subsequently centralized in NextDesign (`d4a25dec`). 
 
 ## API
 
-All routes under `/api/nextnotify`; JSON requests and responses. Bearer RS256 NextID tokens require exact issuer/audience, expiry, nonempty `sub` and `tenant_id`. Users need realm role `nextnotify.view`; the source service account needs `nextnotify.produce`, `azp` matching `sources.json`, and the same institution claim. Do not grant producer credentials to browser clients.
+All routes under `/api/nextnotify`; JSON requests and responses. Bearer RS256 NextID tokens require exact issuer/audience, expiry, nonempty `sub`, and a nonempty signed `institution_id` or legacy `tenant_id`. If both are supplied, both must match. Users need realm role `nextnotify.view`; the source service account needs `nextnotify.produce`, `azp` matching `sources.json`, and the same institution claim. Do not grant producer credentials to browser clients.
 
 | Method | Route | Contract |
 |---|---|---|
